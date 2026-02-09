@@ -1,0 +1,11 @@
+public class SlowShuffle  {
+    public static void main(String[]args){
+      
+int r = 1+(int)(Math.random()*N);
+arr shuffled[N] = N;
+
+for int i >= 1, 1<N, 1++{
+
+}
+}
+}
