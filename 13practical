@@ -1,0 +1,164 @@
+// Code stored as 13template.java
+
+import java.lang.Math.*;
+import java.io.*;
+import java.text.*;
+import java.util.*;
+
+public class timeMethods {
+
+    public static int N = 32654;
+
+    static class Node {
+        int key;
+        String data;
+
+        public Node(int key, String data) {
+            this.key = key;
+            this.data = data;
+        }
+    }
+
+    public static void main(String args[]) throws Exception {
+
+        DecimalFormat twoD = new DecimalFormat("0.00");
+        DecimalFormat fourD = new DecimalFormat("0.0000");
+        DecimalFormat fiveD = new DecimalFormat("0.00000");
+
+        long start, finish;
+        double runTime = 0, runTime2 = 0, time;
+        double totalTime = 0.0;
+        int n = N;
+        int repetition, repetitions = 30;
+
+        Node[] arr = readFile("C:\\Users\\lilit\\Downloads\\ulysses.numbered", N);
+
+        Random rand = new Random();
+
+        //LinearSearch
+        runTime = 0;
+        runTime2 = 0;
+
+        for (repetition = 0; repetition < repetitions; repetition++) {
+
+            int key = rand.nextInt(32654) + 1;
+
+            start = System.currentTimeMillis();
+
+            linearSearch(arr, key);
+
+            finish = System.currentTimeMillis();
+
+            time = (double) (finish - start);
+            runTime += time;
+            runTime2 += (time * time);
+        }
+
+        double aveRuntimeLinear = runTime / repetitions;
+        double stdDeviationLinear =
+                Math.sqrt(runTime2 - repetitions * aveRuntimeLinear * aveRuntimeLinear) / (repetitions - 1);
+
+
+        //BinarySearch
+        runTime = 0;
+        runTime2 = 0;
+
+        for (repetition = 0; repetition < repetitions; repetition++) {
+
+            int key = rand.nextInt(32654) + 1;
+
+            start = System.currentTimeMillis();
+
+            binarySearch(arr, key);
+
+            finish = System.currentTimeMillis();
+
+            time = (double) (finish - start);
+            runTime += time;
+            runTime2 += (time * time);
+        }
+
+        double aveRuntimeBinary = runTime / repetitions;
+        double stdDeviationBinary =
+                Math.sqrt(runTime2 - repetitions * aveRuntimeBinary * aveRuntimeBinary) / (repetitions - 1);
+
+
+        System.out.printf("\n\n\fStatistics\n");
+        System.out.println("________________________________________________");
+
+        System.out.println("\nLinear Search:");
+        System.out.println("Average time = " + fiveD.format(aveRuntimeLinear / 1000) + "s. ± " + fourD.format(stdDeviationLinear) + "ms.");
+
+        System.out.println("Standard deviation = " + fourD.format(stdDeviationLinear));
+
+        System.out.println("\nBinary Search:");
+        System.out.println("Average time = " + fiveD.format(aveRuntimeBinary / 1000) + "s. ± " + fourD.format(stdDeviationBinary) + "ms.");
+
+        System.out.println("Standard deviation = " + fourD.format(stdDeviationBinary));
+
+        System.out.println("________________________________________________");
+        System.out.println();
+    }
+
+    //fileReader
+    static Node[] readFile(String filename, int N) throws Exception {
+
+        Node[] arr = new Node[N];
+        BufferedReader br = new BufferedReader(new FileReader(filename));
+
+        String line;
+        int i = 0;
+
+        while ((line = br.readLine()) != null && i < N) {
+
+            String keyPart = line.substring(0, 5);
+            int key = Integer.parseInt(keyPart);
+
+            String data = line.substring(6);
+
+            arr[i] = new Node(key, data);
+            i++;
+        }
+
+        br.close();
+
+        // sort array for binary search
+        Arrays.sort(arr, Comparator.comparingInt(n -> n.key));
+
+        return arr;
+    }
+
+    //LinearSearch
+    static Node linearSearch(Node[] arr, int key) {
+
+        for (int i = 0; i < arr.length; i++) {
+            if (arr[i].key == key)
+                return arr[i];
+        }
+
+        return null;
+    }
+
+    //BinarySearch
+    static Node binarySearch(Node[] arr, int key) {
+
+        int low = 0;
+        int high = arr.length - 1;
+
+        while (low <= high) {
+
+            int mid = (low + high) / 2;
+
+            if (arr[mid].key == key)
+                return arr[mid];
+
+            else if (arr[mid].key < key)
+                low = mid + 1;
+
+            else
+                high = mid - 1;
+        }
+
+        return null;
+    }
+}
